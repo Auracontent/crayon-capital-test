@@ -13,6 +13,11 @@ on:
         required: false
         default: "Charon"
         type: string
+      project_dir:
+        description: "Argument projectDir attendu par build.sh"
+        required: false
+        default: "madoff"
+        type: string
 
 jobs:
   render:
@@ -68,7 +73,6 @@ jobs:
           voice_name = (os.environ.get("VOICE_NAME") or "Charon").strip()
           client = genai.Client(api_key=api_key)
 
-          # 1. Rédiger la voix off en français à partir du sujet
           script_prompt = f"""
           Tu es scénariste pour une vidéo explicative de finance et business en français
           style Crayon Capital (clair, pédagogique, concret, rythme fluide, sans jargon inutile).
@@ -92,7 +96,6 @@ jobs:
           print("=== NARRATION FR GÉNÉRÉE ===")
           print(narration_fr)
 
-          # 2. Générer l'audio WAV sans speechConfig dans GenerateContentConfig
           tts_prompt = (
               f"Voix : {voice_name}. Lis ce texte en français avec une voix d'homme posée, "
               f"calme, claire et pédagogique, comme un narrateur de documentaire financier :\n\n{narration_fr}"
@@ -140,10 +143,12 @@ jobs:
           EOF
 
       - name: Run build script
+        env:
+          PROJECT_DIR: ${{ inputs.project_dir }}
         working-directory: crayon-capital-explainer/engine
         run: |
           chmod +x build.sh
-          ./build.sh
+          ./build.sh "${PROJECT_DIR}"
 
       - name: Upload generated video artifact
         uses: actions/upload-artifact@v4
