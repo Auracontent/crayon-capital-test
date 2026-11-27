@@ -14,9 +14,14 @@ on:
         default: "Charon"
         type: string
       project_dir:
-        description: "Dossier projectDir passé à build.sh"
+        description: "Dossier projectDir passé à build.sh ($1)"
         required: false
         default: "run_fr"
+        type: string
+      voice_file:
+        description: "Fichier audio passé à build.sh ($2)"
+        required: false
+        default: "voiceover.wav"
         type: string
 
 jobs:
@@ -145,11 +150,12 @@ jobs:
       - name: Run build script
         env:
           PROJECT_DIR: ${{ inputs.project_dir }}
+          VOICE_FILE: ${{ inputs.voice_file }}
         working-directory: crayon-capital-explainer/engine
         run: |
           chmod +x build.sh
           mkdir -p "${PROJECT_DIR}"
-          ./build.sh "${PROJECT_DIR}"
+          ./build.sh "${PROJECT_DIR}" "${VOICE_FILE}"
 
       - name: Upload generated video artifact
         uses: actions/upload-artifact@v4
