@@ -79,7 +79,7 @@ jobs:
           """
 
           script_resp = client.models.generate_content(
-              model="gemini-2.5-flash",
+              model="gemini-3.8-flash",
               contents=script_prompt.strip(),
           )
           narration_fr = (script_resp.text or "").strip()
@@ -100,7 +100,7 @@ jobs:
           )
 
           audio_resp = client.models.generate_content(
-              model="gemini-2.5-flash-tts",
+              model="gemini-3.8-flash-tts",
               contents=tts_prompt,
               config=types.GenerateContentConfig(
                   response_modalities=["AUDIO"],
