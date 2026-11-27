@@ -14,9 +14,9 @@ on:
         default: "Charon"
         type: string
       project_dir:
-        description: "Argument projectDir attendu par build.sh"
+        description: "Dossier projectDir passé à build.sh"
         required: false
-        default: "madoff"
+        default: "run_fr"
         type: string
 
 jobs:
@@ -148,6 +148,7 @@ jobs:
         working-directory: crayon-capital-explainer/engine
         run: |
           chmod +x build.sh
+          mkdir -p "${PROJECT_DIR}"
           ./build.sh "${PROJECT_DIR}"
 
       - name: Upload generated video artifact
