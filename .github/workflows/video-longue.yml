@@ -1,0 +1,98 @@
+name: Vidéo longue (Le Fric en Clair)
+# Sujet -> recherche + script + storyboard (Gemini) -> voix (Gemini TTS) -> calage -> rendu en morceaux parallèles -> MP4.
+# Le dossier videos/<slug>/ est commité (story.json, script.md, recherche.md, timeline.json) : on peut relire le script,
+# le corriger à la main puis relancer avec « refaire_script » décoché (seuls la voix et le rendu sont refaits).
+on:
+  workflow_dispatch:
+    inputs:
+      sujet: { description: "Sujet (ex. Le scandale Madoff, la faillite de Lehman Brothers)", required: true }
+      slug: { description: "Dossier (ex. 2026-12-01-madoff) ; vide = date + sujet", required: false, default: "" }
+      minutes: { description: "Durée visée en minutes", required: false, default: "10" }
+      voix: { description: "Voix Gemini TTS", required: false, default: "Charon" }
+      refaire_script: { description: "Refaire le script même s'il existe déjà", type: boolean, default: false }
+permissions: { contents: write }
+env: { CHUNKS: 8 }
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { slug: "${{ steps.s.outputs.slug }}", frames: "${{ steps.t.outputs.frames }}" }
+    defaults: { run: { working-directory: fric-long } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install --quiet -r requirements.txt
+      - id: s
+        run: |
+          S="${{ github.event.inputs.slug }}"
+          if [ -z "$S" ]; then S="$(date +%F)-$(echo "${{ github.event.inputs.sujet }}" | iconv -f utf8 -t ascii//TRANSLIT | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | cut -c1-40 | sed 's/-$//')"; fi
+          echo "slug=$S" >> "$GITHUB_OUTPUT"; echo "slug: $S"
+      - name: Recherche + script + storyboard
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          S=${{ steps.s.outputs.slug }}
+          if [ ! -f videos/$S/story.json ] || [ "${{ github.event.inputs.refaire_script }}" = "true" ]; then
+            python3 tools/ecrire.py "${{ github.event.inputs.sujet }}" videos/$S --minutes ${{ github.event.inputs.minutes }}
+          else echo "story.json existe : on garde le script"; fi
+      - name: Voix (Gemini TTS, un fichier par chapitre)
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 tools/voix.py videos/${{ steps.s.outputs.slug }} --voice "${{ github.event.inputs.voix }}" --force
+      - id: t
+        name: Calage + bruitages
+        run: |
+          python3 tools/timeline.py videos/${{ steps.s.outputs.slug }}
+          echo "frames=$(python3 -c "import json,math; print(math.ceil(json.load(open('engine/public/video/props.json'))['story']['total']*30))")" >> "$GITHUB_OUTPUT"
+      - name: Commiter le script et le calage
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add videos/${{ steps.s.outputs.slug }}/*.json videos/${{ steps.s.outputs.slug }}/*.md
+          git diff --cached --quiet || { git commit -m "Add script for ${{ steps.s.outputs.slug }}"; for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done; }
+      - uses: actions/upload-artifact@v4
+        with: { name: video-data, path: fric-long/engine/public/video/ }
+
+  rendu:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    defaults: { run: { working-directory: fric-long/engine } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm", cache-dependency-path: fric-long/engine/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: video-data, path: fric-long/engine/public/video/ }
+      - name: Rendu du morceau
+        run: |
+          N=${{ needs.preparer.outputs.frames }}; P=${{ matrix.part }}; C=$CHUNKS
+          A=$(( N * P / C )); B=$(( N * (P + 1) / C - 1 ))
+          npx remotion render FricLong out/part_$P.mp4 --props=public/video/props.json --frames=$A-$B --muted --concurrency=$(nproc) --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "part-${{ matrix.part }}"
+          path: "fric-long/engine/out/part_${{ matrix.part }}.mp4"
+
+  assembler:
+    needs: [preparer, rendu]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: parts, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: video-data, path: data }
+      - name: Recoller les morceaux + le son
+        run: |
+          for i in 0 1 2 3 4 5 6 7; do echo "file 'parts/part_$i.mp4'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -v error -i video.mp4 -i data/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "${{ needs.preparer.outputs.slug }}.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "${{ needs.preparer.outputs.slug }}.mp4"
+          mkdir -p sheet && ffmpeg -v error -i "${{ needs.preparer.outputs.slug }}.mp4" -vf "fps=1/20,scale=480:-1,tile=5x6" -frames:v 1 sheet/planche.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "video-${{ needs.preparer.outputs.slug }}"
+          path: |
+            ${{ needs.preparer.outputs.slug }}.mp4
+            sheet/planche.jpg

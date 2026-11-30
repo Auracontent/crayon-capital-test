@@ -1,0 +1,26 @@
+{
+ "titre": "Madoff : la pyramide à 65 milliards (test)",
+ "description": "Vidéo de test du moteur long format.",
+ "sujet": "Le scandale Madoff",
+ "chapitres": [
+  {"titre": "Accroche", "plans": [
+   {"text": "Pendant des années, un homme a promis à ses clients des gains réguliers, quoi qu'il arrive.", "type": "perso", "lieu": "bureau", "a": {"role": "escroc", "nom": "Bernard Madoff", "expr": "smirk", "geste": "holdLook", "objet": "liasse"}, "legende": "Des gains… toujours"},
+   {"text": "Et à la fin, il manquait des milliards.", "type": "chiffre", "valeur": 64.8, "decimales": 1, "suffixe": " Md$", "label": "pertes sur le papier", "nature": "source", "source": "Liquidateur Irving Picard, 2009", "reaction": "shock"}
+  ]},
+  {"titre": "Le golden boy", "plans": [
+   {"text": "Bernard Madoff n'est pas un inconnu : il a même présidé le Nasdaq, la grande bourse américaine.", "type": "perso", "lieu": "bourse", "a": {"role": "escroc", "nom": "Bernard Madoff", "expr": "happy", "geste": "point", "objet": "graphique"}, "legende": "Ex-président du Nasdaq"},
+   {"text": "Ses clients voient leur argent grimper autour de dix pour cent par an. Même quand les marchés plongent.", "type": "barres", "titre": "Gains annoncés (exemple)", "valeurs": [100, 110, 121, 133, 146], "etiquettes": ["an 1", "an 2", "an 3", "an 4", "an 5"], "suffixe": "", "nature": "exemple", "source": "100 placés à 10 % par an"},
+   {"text": "Tu vois le truc ? Un placement qui ne baisse jamais, ça n'existe pas.", "type": "perso", "lieu": "studio", "a": {"role": "moi", "expr": "worried", "geste": "shrug", "objet": "aucun"}, "legende": "Trop beau pour être vrai"}
+  ]},
+  {"titre": "La pyramide", "plans": [
+   {"text": "Le secret ? Il n'investit presque rien. Il paie les anciens clients avec l'argent des nouveaux.", "type": "liste", "titre": "Une pyramide de Ponzi", "items": ["Les nouveaux déposent", "Les anciens sont payés", "Personne ne vérifie"]},
+   {"text": "Un analyste, Harry Markopolos, prévient le gendarme de la bourse dès deux mille, puis encore et encore.", "type": "frise", "points": [{"annee": "2000", "label": "1re alerte"}, {"annee": "2001", "label": "2e alerte"}, {"annee": "2005", "label": "« C'est une fraude »"}]},
+   {"text": "Personne ne bouge. Le système tient… tant que l'argent continue d'arriver.", "type": "perso", "lieu": "banque", "a": {"role": "journaliste", "nom": "Harry Markopolos", "expr": "angry", "geste": "point", "objet": "document"}, "b": {"role": "banquier", "expr": "smirk", "geste": "shrug", "objet": "aucun"}}
+  ]},
+  {"titre": "La chute", "plans": [
+   {"text": "Fin deux mille huit, la crise frappe. Les clients veulent récupérer leur argent. Il n'y en a plus.", "type": "perso", "lieu": "rue", "a": {"role": "client", "expr": "shock", "geste": "headGrab", "objet": "aucun"}, "b": {"role": "investisseur", "expr": "worried", "geste": "recoil", "objet": "document"}},
+   {"text": "Le onze décembre deux mille huit, Madoff est arrêté. Six mois plus tard, il prend cent cinquante ans de prison.", "type": "perso", "lieu": "tribunal", "a": {"role": "juge", "expr": "angry", "geste": "point", "objet": "aucun"}, "b": {"role": "escroc", "nom": "Bernard Madoff", "expr": "sad", "geste": "slump", "objet": "aucun"}, "legende": "150 ans de prison"},
+   {"text": "Cent cinquante ans. Pour un homme de soixante et onze ans.", "type": "chiffre", "valeur": 150, "suffixe": " ans", "label": "de prison", "nature": "source", "source": "Tribunal fédéral de Manhattan, juin 2009", "reaction": "shock"}
+  ]}
+ ]
+}

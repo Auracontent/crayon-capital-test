@@ -1,0 +1,234 @@
+{
+ "title": "Madoff : la pyramide à 65 milliards (test)",
+ "total": 56.664,
+ "audio": "video/mix.wav",
+ "chapters": [
+  {
+   "n": 1,
+   "titre": "Le golden boy",
+   "t0": 6.501,
+   "t1": 8.301
+  },
+  {
+   "n": 2,
+   "titre": "La pyramide",
+   "t0": 22.168,
+   "t1": 23.968
+  },
+  {
+   "n": 3,
+   "titre": "La chute",
+   "t0": 38.603,
+   "t1": 40.403
+  }
+ ],
+ "beats": [
+  {
+   "text": "Pendant des années, un homme a promis à ses clients des gains réguliers, quoi qu'il arrive.",
+   "type": "perso",
+   "lieu": "bureau",
+   "a": {
+    "role": "escroc",
+    "nom": "Bernard Madoff",
+    "expr": "smirk",
+    "geste": "holdLook",
+    "objet": "liasse"
+   },
+   "legende": "Des gains… toujours",
+   "id": "c0p0",
+   "chap": 0,
+   "t0": 0.48,
+   "t1": 4.568
+  },
+  {
+   "text": "Et à la fin, il manquait des milliards.",
+   "type": "chiffre",
+   "valeur": 64.8,
+   "decimales": 1,
+   "suffixe": " Md$",
+   "label": "pertes sur le papier",
+   "nature": "source",
+   "source": "Liquidateur Irving Picard, 2009",
+   "reaction": "shock",
+   "id": "c0p1",
+   "chap": 0,
+   "t0": 4.568,
+   "t1": 6.501
+  },
+  {
+   "text": "Bernard Madoff n'est pas un inconnu : il a même présidé le Nasdaq, la grande bourse américaine.",
+   "type": "perso",
+   "lieu": "bourse",
+   "a": {
+    "role": "escroc",
+    "nom": "Bernard Madoff",
+    "expr": "happy",
+    "geste": "point",
+    "objet": "graphique"
+   },
+   "legende": "Ex-président du Nasdaq",
+   "id": "c1p0",
+   "chap": 1,
+   "t0": 8.441,
+   "t1": 13.28
+  },
+  {
+   "text": "Ses clients voient leur argent grimper autour de dix pour cent par an. Même quand les marchés plongent.",
+   "type": "barres",
+   "titre": "Gains annoncés (exemple)",
+   "valeurs": [
+    100,
+    110,
+    121,
+    133,
+    146
+   ],
+   "etiquettes": [
+    "an 1",
+    "an 2",
+    "an 3",
+    "an 4",
+    "an 5"
+   ],
+   "suffixe": "",
+   "nature": "exemple",
+   "source": "100 placés à 10 % par an",
+   "id": "c1p1",
+   "chap": 1,
+   "t0": 13.28,
+   "t1": 18.527
+  },
+  {
+   "text": "Tu vois le truc ? Un placement qui ne baisse jamais, ça n'existe pas.",
+   "type": "perso",
+   "lieu": "studio",
+   "a": {
+    "role": "moi",
+    "expr": "worried",
+    "geste": "shrug",
+    "objet": "aucun"
+   },
+   "legende": "Trop beau pour être vrai",
+   "id": "c1p2",
+   "chap": 1,
+   "t0": 18.527,
+   "t1": 22.168
+  },
+  {
+   "text": "Le secret ? Il n'investit presque rien. Il paie les anciens clients avec l'argent des nouveaux.",
+   "type": "liste",
+   "titre": "Une pyramide de Ponzi",
+   "items": [
+    "Les nouveaux déposent",
+    "Les anciens sont payés",
+    "Personne ne vérifie"
+   ],
+   "id": "c2p0",
+   "chap": 2,
+   "t0": 24.108,
+   "t1": 29.13
+  },
+  {
+   "text": "Un analyste, Harry Markopolos, prévient le gendarme de la bourse dès deux mille, puis encore et encore.",
+   "type": "frise",
+   "points": [
+    {
+     "annee": "2000",
+     "label": "1re alerte"
+    },
+    {
+     "annee": "2001",
+     "label": "2e alerte"
+    },
+    {
+     "annee": "2005",
+     "label": "« C'est une fraude »"
+    }
+   ],
+   "id": "c2p1",
+   "chap": 2,
+   "t0": 29.13,
+   "t1": 34.576
+  },
+  {
+   "text": "Personne ne bouge. Le système tient… tant que l'argent continue d'arriver.",
+   "type": "perso",
+   "lieu": "banque",
+   "a": {
+    "role": "journaliste",
+    "nom": "Harry Markopolos",
+    "expr": "angry",
+    "geste": "point",
+    "objet": "document"
+   },
+   "b": {
+    "role": "banquier",
+    "expr": "smirk",
+    "geste": "shrug",
+    "objet": "aucun"
+   },
+   "id": "c2p2",
+   "chap": 2,
+   "t0": 34.576,
+   "t1": 38.603
+  },
+  {
+   "text": "Fin deux mille huit, la crise frappe. Les clients veulent récupérer leur argent. Il n'y en a plus.",
+   "type": "perso",
+   "lieu": "rue",
+   "a": {
+    "role": "client",
+    "expr": "shock",
+    "geste": "headGrab",
+    "objet": "aucun"
+   },
+   "b": {
+    "role": "investisseur",
+    "expr": "worried",
+    "geste": "recoil",
+    "objet": "document"
+   },
+   "id": "c3p0",
+   "chap": 3,
+   "t0": 40.563,
+   "t1": 45.4
+  },
+  {
+   "text": "Le onze décembre deux mille huit, Madoff est arrêté. Six mois plus tard, il prend cent cinquante ans de prison.",
+   "type": "perso",
+   "lieu": "tribunal",
+   "a": {
+    "role": "juge",
+    "expr": "angry",
+    "geste": "point",
+    "objet": "aucun"
+   },
+   "b": {
+    "role": "escroc",
+    "nom": "Bernard Madoff",
+    "expr": "sad",
+    "geste": "slump",
+    "objet": "aucun"
+   },
+   "legende": "150 ans de prison",
+   "id": "c3p1",
+   "chap": 3,
+   "t0": 45.4,
+   "t1": 50.88
+  },
+  {
+   "text": "Cent cinquante ans. Pour un homme de soixante et onze ans.",
+   "type": "chiffre",
+   "valeur": 150,
+   "suffixe": " ans",
+   "label": "de prison",
+   "nature": "source",
+   "source": "Tribunal fédéral de Manhattan, juin 2009",
+   "reaction": "shock",
+   "id": "c3p2",
+   "chap": 3,
+   "t0": 50.88,
+   "t1": 53.864
+  }
+ ]
+}

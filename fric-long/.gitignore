@@ -1,0 +1,6 @@
+node_modules
+out/
+videos/*/work/
+videos/*/*.wav
+engine/public/video/
+*.mp4
